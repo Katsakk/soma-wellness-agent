@@ -7,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { toast } from "sonner";
 import { Activity, Heart, Zap } from "lucide-react";
-import somaLogo from "@/assets/soma-logo.png";
+import SomaLogo from "@/components/SomaLogo";
 
 const Auth = () => {
   const [isLogin, setIsLogin] = useState(true);
@@ -48,7 +48,7 @@ const Auth = () => {
       {/* Left side — branding */}
       <div className="hidden lg:flex lg:w-1/2 flex-col justify-between bg-primary p-12 text-primary-foreground">
         <div>
-          <img src={somaLogo} alt="SOMA" className="h-12 w-auto brightness-0 invert" />
+          <SomaLogo className="h-20 w-20" />
           <p className="mt-2 text-primary-foreground/70">Your Adaptive Health Agent</p>
         </div>
         <div className="space-y-8">
@@ -96,7 +96,7 @@ const Auth = () => {
         <Card className="w-full max-w-md border-0 shadow-none lg:border lg:shadow-sm">
           <CardHeader className="text-center">
             <div className="mx-auto mb-4 lg:hidden">
-              <img src={somaLogo} alt="SOMA" className="h-10 w-auto mx-auto" />
+              <SomaLogo className="mx-auto h-16 w-16" />
             </div>
             <CardTitle className="text-2xl">
               {isLogin ? "Welcome back" : "Create account"}

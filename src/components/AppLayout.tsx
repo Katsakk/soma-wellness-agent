@@ -1,7 +1,7 @@
 import { NavLink, Outlet } from "react-router-dom";
 import { LayoutDashboard, Utensils, Dumbbell, Lightbulb, User } from "lucide-react";
 import { cn } from "@/lib/utils";
-import somaLogo from "@/assets/soma-logo.png";
+import SomaLogo from "@/components/SomaLogo";
 
 const navItems = [
   { to: "/",         icon: LayoutDashboard, label: "Dashboard" },
@@ -60,7 +60,7 @@ export const AppLayout = () => {
         <div className="absolute inset-0 bg-card/60 backdrop-blur-xl border-r border-border" />
         <div className="relative flex flex-col items-center w-full h-full py-6">
           <div className="mb-6 px-2">
-            <img src={somaLogo} alt="SOMA" className="h-9 w-9 object-contain" />
+            <SomaLogo />
           </div>
           <div className="flex flex-1 flex-col items-center gap-1 w-full px-2">
             {navItems.map((item) => (
