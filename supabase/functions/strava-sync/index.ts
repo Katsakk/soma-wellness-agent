@@ -136,7 +136,12 @@ serve(async (req) => {
     if (!activitiesRes.ok) {
       const body = await activitiesRes.text();
       console.error("Strava activities fetch failed:", activitiesRes.status, body);
-      return new Response(JSON.stringify({ error: "Failed to fetch Strava activities" }), {
+      let detail = "";
+      try { detail = JSON.parse(body)?.message || ""; } catch { /* non-JSON body */ }
+      const error = activitiesRes.status === 401
+        ? "Strava access was rejected — please disconnect and reconnect Strava"
+        : `Failed to fetch Strava activities (Strava ${activitiesRes.status}${detail ? `: ${detail}` : ""})`;
+      return new Response(JSON.stringify({ error }), {
         status: 502, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }

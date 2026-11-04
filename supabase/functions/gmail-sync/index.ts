@@ -12,9 +12,9 @@ const corsHeaders = {
 const GMAIL_API = "https://www.googleapis.com/gmail/v1/users/me";
 
 function buildGmailQuery(): string {
-  // Always look back 7 days — fingerprint deduplication prevents re-imports
+  // Always look back 30 days — fingerprint deduplication prevents re-imports
   return (
-    "newer_than:7d " +
+    "newer_than:30d " +
     "(from:team@info.classpass.com OR from:hello@barrysbootcamp.sg OR " +
     "subject:booked OR subject:reservation OR subject:booking OR subject:confirmation)"
   );

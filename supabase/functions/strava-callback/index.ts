@@ -79,10 +79,13 @@ serve(async (req) => {
       updated_at: new Date().toISOString(),
     };
 
-    if (existing) {
-      await supabase.from("integrations").update(payload).eq("id", existing.id);
-    } else {
-      await supabase.from("integrations").insert(payload);
+    const { error: saveError } = existing
+      ? await supabase.from("integrations").update(payload).eq("id", existing.id)
+      : await supabase.from("integrations").insert(payload);
+
+    if (saveError) {
+      console.error("Failed to save Strava integration:", saveError);
+      return errorRedirect("save_failed");
     }
 
     return Response.redirect(`${origin}${returnTo}?strava=connected`);
