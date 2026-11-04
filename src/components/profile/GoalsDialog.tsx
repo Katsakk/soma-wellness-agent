@@ -21,6 +21,9 @@ const GENDER_OPTIONS = [
 
 const EXERCISE_DAYS = [1, 2, 3, 4, 5, 6, 7];
 
+// Commonly cited minimum daily intake without medical supervision
+const MIN_SAFE_CALORIES: Record<string, number> = { female: 1200, male: 1500 };
+
 export interface GoalsData {
   goal_type: string;
   target_calories: string;
@@ -78,7 +81,13 @@ function recommendMacros(goalType: string, currentWeight: number, height: number
       break;
   }
 
+  const minCalories = MIN_SAFE_CALORIES[gender] ?? MIN_SAFE_CALORIES.male;
+  const clamped = calories < minCalories;
+  if (clamped) calories = minCalories;
+
   return {
+    clamped,
+    minCalories,
     calories: Math.round(calories),
     protein: Math.round((calories * proteinRatio) / 4),
     carbs: Math.round((calories * carbRatio) / 4),
@@ -131,7 +140,13 @@ export default function GoalsDialog({ open, onOpenChange, userId, initialData, e
       target_carbs: rec.carbs.toString(),
       target_fats: rec.fats.toString(),
     }));
-    toast.success("Recommended values applied!");
+    if (rec.clamped) {
+      toast.info(`Calories set to the safe minimum of ${rec.minCalories} kcal`, {
+        description: "Your calculated target was lower than recommended. Consult a professional before going below this.",
+      });
+    } else {
+      toast.success("Recommended values applied!");
+    }
   };
 
   const handleSave = async () => {
