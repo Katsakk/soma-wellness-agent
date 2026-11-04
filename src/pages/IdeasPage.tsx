@@ -374,6 +374,11 @@ const IdeasPage = () => {
             radius: parseFloat(radius),
           },
           includedTypes: [sec === "meals" ? "restaurant" : "gym"],
+          // Department stores with in-store cafés are tagged "restaurant" as a secondary type
+          ...(sec === "meals" && {
+            excludedPrimaryTypes: ["department_store", "shopping_mall", "store", "clothing_store",
+                                   "supermarket", "grocery_store", "market"],
+          }),
           maxResultCount: 12,
         });
 
